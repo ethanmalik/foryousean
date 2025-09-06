@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For Mae — From Ethan</title>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;500;600&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --pink-light: #f9ecec;
+      --pink: #f8d7da;
+      --pink-dark: #f1b8be;
+      --sage-light: #a4b0a4;
+      --sage: #8a9a8a;
+      --sage-dark: #6a7a6a;
+      --text: #3a2c2c;
+      --white: #ffffff;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Crimson Pro', serif;
+      background: linear-gradient(135deg, var(--pink-light), var(--pink));
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 2rem;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 100%;
+      background-image: 
+        radial-gradient(var(--sage-light) 1px, transparent 2px),
+        radial-gradient(var(--pink-dark) 1px, transparent 2px);
+      background-size: 40px 40px;
+      background-position: 0 0, 20px 20px;
+      opacity: 0.15;
+      z-index: -1;
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.8rem;
+      margin-bottom: 2rem;
+      color: var(--sage-dark);
+      text-align: center;
+      text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+      opacity: 0;
+      animation: fadeIn 1.5s ease forwards 0.5s;
+    }
+
+    .photo-container {
+      width: 100%;
+      max-width: 500px;
+      margin: 0 auto 2.5rem;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+      transform: translateY(20px);
+      opacity: 0;
+      animation: fadeInUp 1.5s ease forwards 0.8s;
+      transition: transform 0.5s ease;
+    }
+
+    .photo-container:hover {
+      transform: translateY(-5px);
+    }
+
+    .photo-container img {
+      width: 100%;
+      display: block;
+      transition: transform 0.5s ease;
+    }
+
+    .photo-container:hover img {
+      transform: scale(1.03);
+    }
+
+    .note {
+      background-color: var(--white);
+      padding: 2rem;
+      border-radius: 16px;
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.12);
+      max-width: 700px;
+      text-align: left;
+      line-height: 1.6;
+      position: relative;
+      overflow: hidden;
+      transform: translateY(20px);
+      opacity: 0;
+      animation: fadeInUp 1.5s ease forwards 1.2s;
+    }
+
+    .note::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 5px;
+      height: 100%;
+      background: linear-gradient(to bottom, var(--sage), var(--sage-dark));
+    }
+
+    .note p {
+      font-size: 1.15rem;
+      margin-bottom: 1rem;
+      overflow: hidden;
+      white-space: nowrap;
+      border-right: 2px solid var(--sage);
+      opacity: 0;
+      animation: typingLine 0.5s ease forwards;
+    }
+
+    .note .signature {
+      font-family: 'Playfair Display', cursive;
+      font-size: 1.8rem;
+      color: var(--sage-dark);
+      margin-top: 2rem;
+      text-align: right;
+      opacity: 0;
+      animation: fadeIn 1.5s ease forwards 10s;
+    }
+
+    .hearts {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .heart {
+      position: absolute;
+      font-size: 1.5rem;
+      color: var(--sage);
+      opacity: 0;
+      animation: floatHeart 8s linear forwards;
+    }
+
+    .star {
+      position: absolute;
+      width: 2px;
+      height: 2px;
+      background: var(--sage-light);
+      border-radius: 50%;
+      animation: starfall 3s linear infinite;
+      opacity: 0.8;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes fadeInUp {
+      from { 
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to { 
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes typingLine {
+      from { 
+        opacity: 0;
+        height: 0;
+      }
+      to { 
+        opacity: 1;
+        height: auto;
+      }
+    }
+
+    @keyframes starfall {
+      0% {
+        transform: translateY(-10px) translateX(0) rotate(0deg);
+        opacity: 0.8;
+      }
+      80% {
+        opacity: 0.6;
+      }
+      100% {
+        transform: translateY(100vh) translateX(30px) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    @keyframes floatHeart {
+      0% {
+        transform: translateY(0) translateX(0) rotate(0deg);
+        opacity: 0.7;
+      }
+      50% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-100vh) translateX(calc((var(--random) - 0.5) * 100px)) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    audio {
+      display: none;
+    }
+
+    /* Responsiveness */
+    @media (max-width: 768px) {
+      h1 {
+        font-size: 2.2rem;
+      }
+      
+      .note {
+        padding: 1.5rem;
+      }
+      
+      .note p {
+        font-size: 1.05rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      body {
+        padding: 1.5rem;
+      }
+      
+      h1 {
+        font-size: 1.9rem;
+      }
+      
+      .note {
+        padding: 1.2rem;
+      }
+      
+      .note p {
+        font-size: 1rem;
+        white-space: normal;
+        border-right: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <h1>My Pretty Mae</h1>
+  
+  <div class="photo-container">
+    <img src="https://s14.gifyu.com/images/bTI6K.jpg" alt="Mae">
+  </div>
+
+  <div class="note" id="noteBox">
+    <p id="line1"></p>
+    <p id="line2"></p>
+    <p id="line3"></p>
+    <p id="line4"></p>
+    <p id="line5"></p>
+    <p id="line6"></p>
+    <p id="line7"></p>
+    <p id="line8"></p>
+    <p id="line9"></p>
+    <div class="signature">From your boy friend, Ethan</div>
+  </div>
+
+  <div class="hearts" id="heartsContainer"></div>
+
+  <audio id="bgMusic" autoplay loop>
+    <source src="https://audio.jukehost.co.uk/wbNNVFL10XOnygjNFPbR0BEJhAjW6jqb" type="audio/mp3">
+    Your browser does not support the audio element.
+  </audio>
+
+  <script>
+    const music = document.getElementById("bgMusic");
+    document.body.addEventListener("click", () => {
+      if (music.paused) {
+        music.play().catch(e => console.log("Autoplay prevented: ", e));
+      }
+    }, { once: true });
+
+    // Improved star animation
+    function createStar() {
+      const star = document.createElement('div');
+      star.classList.add('star');
+      star.style.left = Math.random() * 100 + 'vw';
+      star.style.top = '-10px';
+      star.style.animationDuration = (Math.random() * 3 + 2) + 's';
+      star.style.opacity = Math.random() * 0.7 + 0.3;
+      star.style.width = Math.random() * 3 + 1 + 'px';
+      star.style.height = star.style.width;
+      document.body.appendChild(star);
+      setTimeout(() => star.remove(), 5000);
+    }
+    setInterval(createStar, 150);
+
+    // Floating hearts animation
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.classList.add('heart');
+      heart.innerHTML = '❤';
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.top = '100vh';
+      heart.style.setProperty('--random', Math.random());
+      heart.style.animationDuration = (Math.random() * 5 + 8) + 's';
+      heart.style.fontSize = Math.random() * 1.5 + 1 + 'rem';
+      document.getElementById('heartsContainer').appendChild(heart);
+      setTimeout(() => heart.remove(), 13000);
+    }
+    setInterval(createHeart, 800);
+
+    const lines = [
+      "Halo se, karena gua bakal rest lama jadi mending gua kasih",
+      "hadiahnya sekarang aja ya? Here you go, a little reminder for you.",
+      "You did a great job, I swear your one of the toughest girl out there.",
+      "But it's okay juga buat ga ngerasa baik baik aja,",
+      "it's okay to feel weak and sad. Asal jangan lama lama oke?",
+      "Im so proud of you, dear. Bold, brave, fun,",
+      "hate those stupid government, and pretty sensual.",
+      "You deserve to be treated like a fucking goddes,",
+      "your ex fumbled so bad, beneran dah.",
+      "That's a little words from me, always be happy ya?",
+      "I love you, friend."
+    ];
+
+    const ids = ['line1', 'line2', 'line3', 'line4', 'line5', 'line6', 'line7', 'line8', 'line9'];
+
+    function typeWriter(line, elId, delay = 0) {
+      const el = document.getElementById(elId);
+      let i = 0;
+      function typeChar() {
+        if (i < line.length) {
+          el.textContent += line.charAt(i);
+          i++;
+          setTimeout(typeChar, 40);
+        } else {
+          el.style.borderRight = 'none';
+        }
+      }
+      setTimeout(typeChar, delay);
+    }
+
+    // Start typing after a short delay
+    setTimeout(() => {
+      lines.forEach((line, index) => {
+        if (index < ids.length) {
+          document.getElementById(ids[index]).style.opacity = 1;
+          typeWriter(line, ids[index], index * 3000);
+        }
+      });
+    }, 2000);
+  </script>
+</body>
+</html>
